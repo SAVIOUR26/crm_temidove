@@ -28,3 +28,7 @@ installer_output/
 # OS
 .DS_Store
 Thumbs.db
+
+# web/ — the online CRM (PHP). Environment/secrets.
+web/config.php
+
