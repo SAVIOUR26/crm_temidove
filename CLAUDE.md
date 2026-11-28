@@ -3,6 +3,12 @@
 Read this before making changes. It's the handoff context from planning
 to implementation — the "why," not just the "what."
 
+> **This file covers the offline Windows desktop app (`lib/`) only.**
+> There is now also an online, multi-role web app in `web/` — plain
+> PHP + MySQL, a separate system (not synced with this one) intended
+> for `crm.temidove.com`. See **[web/CLAUDE.md](./web/CLAUDE.md)** if
+> that's what you're working on.
+
 ## What this is
 
 An offline-first Windows desktop CRM for **Temidove Smart Solutions**

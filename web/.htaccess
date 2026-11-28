@@ -1,0 +1,33 @@
+# Temidove CRM — Apache configuration
+
+# --- Never serve the config/schema files directly ---------------------
+<Files "config.php">
+    Require all denied
+</Files>
+<Files "config.example.php">
+    Require all denied
+</Files>
+<FilesMatch "\.sql$">
+    Require all denied
+</FilesMatch>
+
+# --- Disable directory listing ---------------------------------------
+Options -Indexes
+
+# --- Clean URLs: serve /foo from foo.php, hide the .php extension ----
+RewriteEngine On
+
+# Permanently redirect a direct request for foo.php to /foo, so the
+# extension-less URL is the one that ends up bookmarked/indexed. GET-only:
+# a redirect can silently drop a POST body.
+RewriteCond %{REQUEST_METHOD} =GET
+RewriteCond %{THE_REQUEST} \s/+([^.\s?]+)\.php[\s?] [NC]
+RewriteRule ^ /%1 [R=301,L]
+
+# Internally serve foo.php when /foo is requested, without redirecting.
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^([^.]+)$ $1.php [L]
+
+# --- Force HTTPS (uncomment once SSL is active on crm.temidove.com) ---
+# RewriteCond %{HTTPS} off
+# RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
